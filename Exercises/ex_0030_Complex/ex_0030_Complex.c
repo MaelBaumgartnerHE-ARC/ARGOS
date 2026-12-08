@@ -12,7 +12,7 @@
 struct Complex ex_0030_InputComplex(void)
 {
     double i, j;
-    int status, a, extra;
+    int status;
     struct Complex comp;
     do
     {
