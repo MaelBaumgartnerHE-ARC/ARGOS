@@ -8,6 +8,8 @@
 
 int main(void)
 {
-
+  int a = 2, b = 3;
+  ex_0033_SwapPtr(&a, &b);
+  printf("a: %d, b: %d", a, b);
   return 0;
 }

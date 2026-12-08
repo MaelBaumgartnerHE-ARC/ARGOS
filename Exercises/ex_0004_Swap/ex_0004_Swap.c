@@ -17,7 +17,9 @@ void ex_0004_Swap(void)
   printf("Variable 2: %d\n", variable2); // Variable 2: 5
 
   // TODO: swap the contents of variable1 and variable2
-
+  variable1 += variable2;
+  variable2 = variable1 - variable2;
+  variable1 -= variable2;
   // After the swap
   printf("Variable 1: %d\n", variable1); // Variable 1: 5
   printf("Variable 2: %d\n", variable2); // Variable 2: 10

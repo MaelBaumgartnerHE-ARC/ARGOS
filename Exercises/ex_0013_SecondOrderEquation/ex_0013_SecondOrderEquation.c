@@ -7,6 +7,15 @@
 // Local includes
 #include "ex_0013_SecondOrderEquation.h"
 
+void flushBuffer(void)
+{
+  int c;
+  do
+  {
+    c = getchar();
+  } while (c != '\n' && c != EOF);
+}
+
 // Function definitions
 void ex_0013_SecondOrderEquation(void)
 {
@@ -29,4 +38,37 @@ void ex_0013_SecondOrderEquation(void)
   const char *any_real_solution_message = "Any real is solution of this equation.\n";
 
   // TODO: read coefficients a, b and c, then print the real solutions of the equation
+  double x1, x2, a, b, c;
+  int successfulReads;
+  printf("%s", usage_message);
+  while (1 == 1)
+  {
+    printf("%s", input_message);
+    successfulReads = scanf("%lf %lf %lf", &a, &b, &c);
+    flushBuffer();
+    if (successfulReads == 3)
+      break;
+  }
+  if (a == 0 && b == 0 && c == 0)
+    printf("%s", any_real_solution_message);
+  else if (a == 0 && b == 0)
+    printf("The only solution is x = 0.\n");
+  else if (a == 0)
+    printf("%s\n x = %.4lf", linear_solution_message, c / b);
+  else
+  {
+    double delta = pow(b, 2.0) - 4 * a * c;
+    if (delta < 0)
+      printf("%s", no_real_solution_message);
+    else if (delta == 0)
+      printf("%s\n x = %.4lf", linear_solution_message, -b / (a * 2));
+    else
+    {
+      x1 = (-b + sqrt(delta)) / (2 * a);
+      x2 = (-b - sqrt(delta)) / (2 * a);
+      printf("%s", double_real_solution_message);
+      printf("x1 = %.4lf\n", x1);
+      printf("x2 = %.4lf\n", x2);
+    }
+  }
 }
