@@ -4,6 +4,11 @@
 
 // Local includes
 #include "ex_0035_ResetPointer.h"
+#include <stdlib.h>
 
 // Function definitions
 // TODO: implement ex_0035_ResetPointer
+void ex_0035_ResetPointer(int **pointer)
+{
+    free(pointer);
+}
